@@ -570,3 +570,16 @@
   dock.addEventListener('click', e => { e.stopPropagation(); top.click(); });
   document.body.appendChild(dock);
 })();
+
+/* MOTION: bloklar skroll paytida yumshoq paydo bo‘ladi (Antigravity uslubi) */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const main = document.querySelector('main') || document.body;
+  const els = [...main.querySelectorAll('.doc-sec, [class*="card"], .toc')].filter(e => !e.closest('[data-rv]') && !e.closest('.site-header'));
+  if (!els.length) return;
+  document.documentElement.classList.add('motion');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('rv-in'); io.unobserve(e.target); } }), { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+  els.forEach((e, i) => { e.setAttribute('data-rv', ''); const sib = e.parentElement ? [...e.parentElement.children].indexOf(e) : 0; e.style.setProperty('--rvd', (sib % 4) * 0.07 + 's'); io.observe(e); });
+  // xavfsizlik: 2,5 s dan keyin ham ochilmagan (masalan, chop etish) bloklar ko‘rinsin
+  setTimeout(() => els.forEach(e => { const r = e.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) e.classList.add('rv-in'); }), 2500);
+})();

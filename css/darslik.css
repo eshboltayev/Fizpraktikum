@@ -237,3 +237,16 @@ body.has-player .footer { padding-bottom:6rem; }
 .lab-fig figcaption { font-size:.85rem; color:var(--muted, #94a3b8); margin-top:.5rem; }
 .lab-figs { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; align-items:end; }
 .lab-figs .lab-fig { margin:.4rem 0; }
+
+/* MOTION (Antigravity uslubi): sahifalararo silliq o‘tish, bloklarning paydo bo‘lishi, tugmalar harakati */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: mvt-out .35s cubic-bezier(.2,.7,.2,1) both; }
+::view-transition-new(root) { animation: mvt-in .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes mvt-out { to { opacity: 0; transform: scale(.985); filter: blur(4px); } }
+@keyframes mvt-in { from { opacity: 0; transform: scale(1.01); filter: blur(4px); } }
+.motion [data-rv] { opacity: 0; translate: 0 26px; transition: opacity .8s cubic-bezier(.2,.7,.2,1), translate .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--rvd, 0s); }
+.motion [data-rv].rv-in { opacity: 1; translate: none; }
+.portal-btn, .voice-btn, .lang-switch button { transition: transform .25s cubic-bezier(.2,.7,.2,1), background .2s, box-shadow .25s; }
+.portal-btn:hover, .voice-btn:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .motion [data-rv] { opacity: 1; translate: none; transition: none; } ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+@media print { .motion [data-rv] { opacity: 1 !important; translate: none !important; } }
